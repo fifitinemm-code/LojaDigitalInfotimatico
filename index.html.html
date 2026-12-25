@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fifitine Digital Store - Microsoft Office, Windows, produtos digitais e assistência técnica online.">
+<title>Fifitine Digital Store</title>
+
+<style>
+:root {
+ --blue:#155eef;
+ --dark:#101828;
+ --green:#16a34a;
+ --light:#f4f7fc;
+ --white:#fff;
+ --muted:#667085;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
+header{background:#101828;color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#60a5fa}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer}
+.cart-btn{background:var(--blue);color:white;padding:11px 16px;border:0;border-radius:8px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#10264b,#155eef);color:white;padding:75px 7%;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero-content{max-width:650px}
+.hero h1{font-size:42px;line-height:1.2;margin-bottom:18px}
+.hero p{font-size:17px;margin-bottom:25px;color:#e0eaff}
+.hero-icon{font-size:90px}
+.btn{display:inline-block;background:white;color:#155eef;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold}
+.section{padding:55px 6%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:29px}
+.heading p{color:var(--muted)}
+.categories,.products,.benefits,.contacts{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px
+}
+.category,.product,.benefit,.contact,.about,.service{
+ background:white;border:1px solid #eaecf0;border-radius:13px;padding:22px
+}
+.category{text-align:center;cursor:pointer}
+.category:hover{border-color:var(--blue)}
+.category span{font-size:38px}
+.product{text-align:center}
+.product-icon{font-size:55px;background:#eaf1ff;padding:20px;border-radius:10px}
+.product h3{margin:12px 0}
+.product p{font-size:14px;color:var(--muted);min-height:44px}
+.price{font-size:21px;font-weight:bold;color:var(--blue);margin:13px 0}
+.add{background:var(--blue);color:white;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.toolbar input,.toolbar select{
+ padding:13px;border:1px solid #d0d5dd;border-radius:8px;font-size:15px;background:white
+}
+.toolbar input{flex:1;min-width:180px}
+.benefit{text-align:center}
+.benefit span{font-size:35px}
+.about p{margin-bottom:12px}
+.contact a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+.service{text-align:center}
+.service span{font-size:45px}
+.service p{color:var(--muted);margin:10px 0}
+.service button{background:var(--green);color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+.faq details{background:white;padding:17px;border-radius:9px;margin-bottom:10px}
+.faq summary{font-weight:bold;cursor:pointer}
+footer{background:#101828;color:white;text-align:center;padding:30px 15px}
+footer p{font-size:14px;color:#d0d5dd;margin:7px}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#16a34a;color:white;text-decoration:none;padding:14px 19px;border-radius:40px;font-weight:bold;z-index:5}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20;justify-content:center;align-items:center;padding:12px}
+.overlay.active{display:flex}
+.panel{background:white;width:100%;max-width:530px;max-height:92vh;overflow-y:auto;padding:25px;border-radius:14px}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:none;font-size:27px}
+.cart-item{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px}
+.remove{background:#fee2e2;color:#b91c1c;border:0;padding:6px;border-radius:5px}
+.total{font-size:20px;font-weight:bold;margin:20px 0}
+.primary{width:100%;background:var(--blue);color:white;padding:14px;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.green{background:var(--green)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-weight:bold;margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:7px;font:inherit
+}
+.form-group textarea{min-height:75px;resize:vertical}
+.payment-box{background:#eef4ff;padding:15px;border-radius:9px;margin:15px 0}
+.payment-box p{margin:5px 0}
+.notice{font-size:13px;color:var(--muted);margin:12px 0}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+
+.product{cursor:pointer;transition:transform .18s,box-shadow .18s}
+.product:hover{transform:translateY(-3px);box-shadow:0 10px 25px #10182818}
+.product-image{height:125px;width:100%;object-fit:contain;background:#f8faff;border-radius:10px;padding:15px;margin-bottom:10px}
+.product small{display:block;color:var(--muted);margin-top:6px}
+.contact{cursor:pointer;transition:border-color .2s}
+.contact:hover{border-color:var(--blue)}
+.contact .contact-detail{display:none;margin-top:10px;overflow-wrap:anywhere}
+.contact.open .contact-detail{display:block}
+.contact .contact-hint{font-size:13px;color:var(--muted);margin-top:8px}
+.detail-image{width:100%;height:150px;object-fit:contain;background:#f8faff;border-radius:10px;padding:18px;margin:8px 0 16px}
+.detail-price{font-size:25px;color:var(--blue);font-weight:bold;margin:12px 0}
+.payment-option{border:1px solid #c7d7fe;padding:10px;border-radius:8px;margin-top:8px;background:white}
+#paymentDetails{margin-top:10px}
+
+@media(max-width:600px){
+ .hero{padding:50px 6%}
+ .hero h1{font-size:32px}
+ .hero-icon{font-size:60px}
+ .section{padding:40px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">FIFITINE <span>DIGITAL STORE</span></div>
+ <nav>
+  <a href="#inicio">Início</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#assistencia">Assistência</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contactos">Contactos</a>
+ </nav>
+ <button class="cart-btn" onclick="openCart()">
+  🛒 Carrinho (<span id="count">0</span>)
+ </button>
+</header>
+
+<section class="hero" id="inicio">
+ <div class="hero-content">
+  <h1>Bem-vindo à Fifitine Digital Store!</h1>
+  <p>
+   Software, sistemas operativos, materiais digitais
+   e assistência técnica informática online.
+   Soluções tecnológicas ao seu alcance.
+  </p>
+  <a href="#produtos" class="btn">Comprar produtos</a>
+ </div>
+ <div class="hero-icon">💻</div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <h2>As nossas categorias</h2>
+  <p>Escolha o produto de que necessita.</p>
+ </div>
+ <div class="categories">
+  <div class="category" onclick="filter('office')">
+   <span>📦</span><h3>Microsoft Office</h3>
+  </div>
+  <div class="category" onclick="filter('windows')">
+   <span>🪟</span><h3>Windows</h3>
+  </div>
+  <div class="category" onclick="filter('materiais')">
+   <span>📚</span><h3>Materiais Digitais</h3>
+  </div>
+  <div class="category" onclick="filter('outros')">
+   <span>⚙️</span><h3>Outros Produtos</h3>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="produtos">
+ <div class="heading">
+  <h2>Catálogo de Produtos</h2>
+  <p>Preços em meticais (MT).</p>
+ </div>
+
+ <div class="toolbar">
+  <input id="search" placeholder="Pesquisar produto..." oninput="render()">
+  <select id="category" onchange="render()">
+   <option value="todos">Todas as categorias</option>
+   <option value="office">Microsoft Office</option>
+   <option value="windows">Windows</option>
+   <option value="materiais">Materiais digitais</option>
+   <option value="outros">Outros</option>
+  </select>
+ </div>
+
+ <div class="products" id="products"></div>
+</section>
+
+<section class="section" id="assistencia">
+ <div class="heading">
+  <h2>Assistência Técnica Online</h2>
+  <p>Resolvemos problemas informáticos remotamente.</p>
+ </div>
+
+ <div class="benefits">
+  <div class="service">
+   <span>🖥️</span>
+   <h3>Computadores</h3>
+   <p>Instalação de programas, configuração e manutenção de computadores.</p>
+   <button onclick="support('Assistência técnica em computadores')">Solicitar assistência</button>
+  </div>
+  <div class="service">
+   <span>🖨️</span>
+   <h3>Impressoras</h3>
+   <p>Instalação de drivers, configuração de impressoras e resolução de erros.</p>
+   <button onclick="support('Assistência técnica em impressoras')">Solicitar assistência</button>
+  </div>
+  <div class="service">
+   <span>💿</span>
+   <h3>Instalação de Software</h3>
+   <p>Instalação e configuração de programas e ferramentas informáticas autorizadas.</p>
+   <button onclick="support('Instalação de software')">Solicitar assistência</button>
+  </div>
+  <div class="service">
+   <span>🌐</span>
+   <h3>AnyDesk</h3>
+   <p>Suporte remoto através de ligação segura e autorizada pelo cliente.</p>
+   <button onclick="support('Assistência remota através do AnyDesk')">Solicitar assistência</button>
+  </div>
+ </div>
+ <p class="notice">
+  A assistência será agendada e o respectivo preço será confirmado
+  antes da execução do serviço.
+ </p>
+</section>
+
+<section class="section" id="sobre">
+ <div class="heading"><h2>Sobre a nossa loja</h2></div>
+ <div class="about">
+  <p>
+   A <strong>Fifitine Digital Store</strong> é uma loja
+   dedicada à comercialização de produtos digitais,
+   software, sistemas operativos e materiais informáticos.
+  </p>
+  <p>
+   Disponibilizamos igualmente serviços de assistência
+   técnica online, incluindo instalação de programas,
+   configuração de impressoras e suporte remoto através
+   do AnyDesk.
+  </p>
+  <p><strong>Localização:</strong> Vila Ulónguè, Tete, Moçambique.</p>
+ </div>
+</section>
+
+<section class="section faq">
+ <div class="heading"><h2>Perguntas Frequentes</h2></div>
+ <details>
+  <summary>Como faço uma encomenda?</summary>
+  <p>Escolha o produto, adicione ao carrinho e preencha os seus dados.</p>
+ </details>
+ <details>
+  <summary>Como recebo o produto?</summary>
+  <p>Após confirmação do pagamento, receberá o link ou as instruções de entrega no e-mail ou telefone indicado.</p>
+ </details>
+ <details>
+  <summary>Como posso pagar?</summary>
+  <p>As opções disponíveis são M-Pesa e e-Mola. A confirmação é feita manualmente pela loja.</p>
+ </details>
+ <details>
+  <summary>Como funciona a assistência remota?</summary>
+  <p>O cliente agenda o serviço, instala o AnyDesk a partir da página oficial e autoriza a ligação do técnico.</p>
+ </details>
+</section>
+
+<section class="section" id="contactos">
+ <div class="heading"><h2>Contactos</h2><p>Seleccione um contacto para visualizar os dados.</p></div>
+ <div class="contacts">
+  <div class="contact" role="button" tabindex="0" onclick="toggleContact(this)" onkeydown="contactKey(event,this)">
+   <h3>📧 E-mail</h3><p class="contact-hint">Clique para visualizar</p>
+   <div class="contact-detail"><a href="mailto:fifitinemm@gmail.com">fifitinemm@gmail.com</a></div>
+  </div>
+  <div class="contact" role="button" tabindex="0" onclick="toggleContact(this)" onkeydown="contactKey(event,this)">
+   <h3>📱 Telefone 1</h3><p class="contact-hint">Clique para visualizar</p>
+   <div class="contact-detail"><a href="tel:+258878899775">+258 87 889 9775</a></div>
+  </div>
+  <div class="contact" role="button" tabindex="0" onclick="toggleContact(this)" onkeydown="contactKey(event,this)">
+   <h3>📱 Telefone 2</h3><p class="contact-hint">Clique para visualizar</p>
+   <div class="contact-detail"><a href="tel:+258847491241">+258 84 749 1241</a></div>
+  </div>
+  <div class="contact" role="button" tabindex="0" onclick="toggleContact(this)" onkeydown="contactKey(event,this)">
+   <h3>📍 Localização</h3><p class="contact-hint">Clique para visualizar</p>
+   <div class="contact-detail"><p>Vila Ulónguè, Tete, Moçambique.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">FIFITINE <span>DIGITAL STORE</span></div>
+ <p>Produtos Digitais | Software | Assistência Técnica</p>
+ <p>Vila Ulónguè - Tete - Moçambique</p>
+ <p>© <span id="year"></span> Fifitine Digital Store.</p>
+</footer>
+
+<a class="whatsapp"
+ href="https://wa.me/258878899775?text=Ola%2C%20preciso%20de%20informacoes."
+ target="_blank" rel="noopener">WhatsApp</a>
+
+<!-- CARRINHO -->
+<div class="overlay" id="cartOverlay" onclick="outside(event)">
+ <div class="panel">
+  <div class="panel-header">
+   <h2>🛒 Meu Carrinho</h2>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total" id="total"></div>
+  <button class="primary" onclick="openOrder()">Continuar encomenda</button>
+ </div>
+</div>
+
+<!-- FORMULÁRIO DE ENCOMENDA -->
+<div class="overlay" id="orderOverlay">
+ <div class="panel">
+  <div class="panel-header">
+   <h2>Dados da Encomenda</h2>
+   <button class="close" onclick="closeOrder()">×</button>
+  </div>
+
+  <form id="orderForm">
+   <div class="form-group">
+    <label>Nome completo *</label>
+    <input id="clientName" required placeholder="Seu nome">
+   </div>
+
+   <div class="form-group">
+    <label>Endereço de e-mail *</label>
+    <input id="clientEmail" type="email" required placeholder="exemplo@gmail.com">
+   </div>
+
+   <div class="form-group">
+    <label>Número de telemóvel *</label>
+    <input id="clientPhone" type="tel" required placeholder="Seu número de telefone">
+   </div>
+
+   <div class="form-group">
+    <label>Como pretende receber o produto? *</label>
+    <select id="delivery" required>
+     <option value="E-mail">E-mail</option>
+     <option value="WhatsApp / Telemóvel">WhatsApp / Telemóvel</option>
+    </select>
+   </div>
+
+   <div class="form-group">
+    <label>Meio de pagamento *</label>
+    <select id="payment" required>
+     <option value="">Seleccione o pagamento</option>
+     <option value="M-Pesa">M-Pesa</option>
+     <option value="e-Mola">e-Mola</option>
+    </select>
+   </div>
+
+   <div class="payment-box">
+    <strong>Contactos de pagamento</strong>
+    <p>📱 878899775</p>
+    <p>📱 847491241</p>
+    <p class="notice">
+     Confirme com a loja qual dos números recebe o pagamento
+     através do serviço escolhido antes de efectuar a transferência.
+    </p>
+   </div>
+
+   <div class="form-group">
+    <label>Número usado no pagamento</label>
+    <input id="paymentPhone" placeholder="Número de origem do pagamento">
+   </div>
+
+   <div class="form-group">
+    <label>Referência da transacção</label>
+    <input id="transaction" placeholder="Código da transacção">
+   </div>
+
+   <div class="form-group">
+    <label>Observações adicionais</label>
+    <textarea id="notes" placeholder="Informações adicionais..."></textarea>
+   </div>
+
+   <p class="notice">
+    A encomenda será enviada para confirmação.
+    O pagamento e a entrega só serão validados pela loja
+    após verificação da transacção.
+   </p>
+
+   <button type="submit" class="primary green">
+    Enviar encomenda pelo WhatsApp
+   </button>
+  </form>
+ </div>
+</div>
+
+<!-- DETALHES DO PRODUTO -->
+<div class="overlay" id="productOverlay" onclick="closeProductOutside(event)">
+ <div class="panel">
+  <div class="panel-header"><h2 id="detailName">Produto</h2><button class="close" onclick="closeProduct()">×</button></div>
+  <img id="detailImage" class="detail-image" src="" alt="Imagem do produto">
+  <p id="detailDescription"></p>
+  <div class="detail-price" id="detailPrice"></div>
+  <p class="notice">Clique em “Solicitar este produto” para adicionar ao carrinho e preencher a sua requisição.</p>
+  <button class="primary" id="detailAdd">Solicitar este produto</button>
+ </div>
+</div>
+
+<script>
+const STORE_EMAIL="fifitinemm@gmail.com";
+const WHATSAPP="258878899775";
+const IMAGE={
+ windows10:"https://commons.wikimedia.org/wiki/Special:FilePath/Windows_10_Logo.svg",
+ windows11:"https://commons.wikimedia.org/wiki/Special:FilePath/Windows_11_logo.svg",
+ office:"https://commons.wikimedia.org/wiki/Special:FilePath/MS_Office_1_wordmark.png",
+ word:"https://commons.wikimedia.org/wiki/Special:FilePath/Microsoft_Office_Word_(2025%E2%80%93present).svg"
+};
+const products=[
+ {id:1,name:"Microsoft Office 2010",category:"office",image:IMAGE.office,price:510,description:"Pacote Microsoft Office 2010 para produtividade e trabalho com documentos."},
+ {id:2,name:"Microsoft Office 2013",category:"office",image:IMAGE.office,price:510,description:"Pacote Microsoft Office 2013 para criação e edição de documentos."},
+ {id:3,name:"Microsoft Office 2016",category:"office",image:IMAGE.office,price:510,description:"Pacote Microsoft Office 2016 para tarefas de escritório."},
+ {id:4,name:"Microsoft Office 2019",category:"office",image:IMAGE.office,price:510,description:"Pacote Microsoft Office 2019 para produtividade."},
+ {id:5,name:"Windows 10",category:"windows",image:IMAGE.windows10,price:659,description:"Sistema operativo Windows 10. Consulte as condições de compatibilidade e licenciamento."},
+ {id:6,name:"Windows 11",category:"windows",image:IMAGE.windows11,price:659,description:"Sistema operativo Windows 11. Consulte os requisitos do equipamento e as condições de licenciamento."},
+ {id:7,name:"Modelos Word",category:"materiais",image:IMAGE.word,price:null,description:"Modelos digitais editáveis para Microsoft Word."},
+ {id:8,name:"Modelos Excel",category:"materiais",image:IMAGE.office,price:null,description:"Modelos digitais para folhas de cálculo."},
+ {id:9,name:"Modelos PowerPoint",category:"materiais",image:IMAGE.office,price:null,description:"Modelos digitais para apresentações."},
+ {id:10,name:"Manuais Digitais",category:"materiais",image:IMAGE.office,price:null,description:"Manuais e materiais digitais. Preço sob consulta."},
+ {id:11,name:"Recursos Informáticos",category:"outros",image:IMAGE.office,price:null,description:"Outros recursos informáticos. Preço sob consulta."}
+];
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("fifitineCart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+function money(v){return Number(v).toLocaleString("pt-MZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" MT";}
+function render(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+ const result=products.filter(p=>p.name.toLowerCase().includes(search)&&(category==="todos"||p.category===category));
+ const list=document.getElementById("products");
+ if(!result.length){list.innerHTML='<div class="empty">Produto não encontrado.</div>';return;}
+ list.innerHTML=result.map(p=>`
+ <article class="product" role="button" tabindex="0" onclick="showProduct(${p.id})" onkeydown="productKey(event,${p.id})" aria-label="Ver detalhes de ${p.name}">
+  <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+  <h3>${p.name}</h3>
+  <p>${p.description}</p>
+  <div class="price">${p.price===null?"Preço sob consulta":money(p.price)}</div>
+  <button class="add" type="button" onclick="event.stopPropagation();add(${p.id})">Adicionar ao carrinho</button>
+  <small>Clique no produto para ver detalhes e solicitar</small>
+ </article>`).join("");
+}
+function productKey(e,id){if(e.key==="Enter"||e.key===" "){e.preventDefault();showProduct(id);}}
+function showProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailImage").src=p.image;
+ document.getElementById("detailImage").alt=p.name;
+ document.getElementById("detailImage").style.display="block";
+ document.getElementById("detailDescription").textContent=p.description;
+ document.getElementById("detailPrice").textContent=p.price===null?"Preço sob consulta":money(p.price);
+ document.getElementById("detailAdd").onclick=()=>{add(id);closeProduct();openCart();};
+ document.getElementById("productOverlay").classList.add("active");
+}
+function closeProduct(){document.getElementById("productOverlay").classList.remove("active");}
+function closeProductOutside(e){if(e.target.id==="productOverlay")closeProduct();}
+function filter(c){document.getElementById("category").value=c;render();document.getElementById("produtos").scrollIntoView({behavior:"smooth"});}
+function save(){try{localStorage.setItem("fifitineCart",JSON.stringify(cart));}catch(e){}updateCart();}
+function add(id){const item=cart.find(x=>x.id===id);if(item)item.quantity++;else cart.push({id,quantity:1});save();alert("Produto adicionado ao carrinho!");}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save();}
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.quantity,0);
+ const box=document.getElementById("cartItems");
+ if(!cart.length){box.innerHTML='<div class="empty">Carrinho vazio.</div>';document.getElementById("total").textContent="";return;}
+ box.innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);if(!p)return "";return `<div class="cart-item"><div><strong>${p.name}</strong><p>Quantidade: ${x.quantity}</p><p>${p.price===null?"Preço sob consulta":money(p.price*x.quantity)}</p></div><button class="remove" onclick="removeItem(${p.id})">Remover</button></div>`;}).join("");
+ const total=cart.reduce((s,x)=>{const p=products.find(y=>y.id===x.id);return s+(p&&p.price!==null?p.price*x.quantity:0);},0);
+ const unknown=cart.some(x=>{const p=products.find(y=>y.id===x.id);return !p||p.price===null;});
+ document.getElementById("total").textContent=(unknown?"Total parcial: ":"Total: ")+money(total);
+}
+function openCart(){document.getElementById("cartOverlay").classList.add("active");}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("active");}
+function outside(e){if(e.target.id==="cartOverlay")closeCart();}
+function openOrder(){
+ if(!cart.length){alert("O carrinho está vazio.");return;}
+ closeCart();
+ const summary=cart.map(x=>{const p=products.find(y=>y.id===x.id);return p?`${p.name} — ${x.quantity} × ${p.price===null?"Preço sob consulta":money(p.price)}`:"";}).filter(Boolean).join("\n");
+ document.getElementById("orderSummary").textContent=summary;
+ const total=cart.reduce((s,x)=>{const p=products.find(y=>y.id===x.id);return s+(p&&p.price!==null?p.price*x.quantity:0);},0);
+ document.getElementById("orderTotal").textContent="Total conhecido: "+money(total)+(cart.some(x=>{const p=products.find(y=>y.id===x.id);return p&&p.price===null;})?" (há itens sob consulta)":"");
+ document.getElementById("orderOverlay").classList.add("active");
+}
+function closeOrder(){document.getElementById("orderOverlay").classList.remove("active");}
+document.getElementById("payment").addEventListener("change",function(){
+ const method=this.value;
+ const details=document.getElementById("paymentDetails");
+ if(!method){details.innerHTML="";return;}
+ details.innerHTML=`<div class="payment-option"><strong>${method}</strong><p>Contactos indicados pela loja:</p><p>📱 +258 87 889 9775</p><p>📱 +258 84 749 1241</p><p class="notice">Antes de transferir, confirme com a loja qual destes números recebe pagamentos por ${method}. Não efectue pagamento sem confirmação.</p></div>`;
+});
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();if(!cart.length){alert("Carrinho vazio.");return;}
+ const name=document.getElementById("clientName").value.trim();
+ const email=document.getElementById("clientEmail").value.trim();
+ const phone=document.getElementById("clientPhone").value.trim();
+ const delivery=document.getElementById("delivery").value;
+ const payment=document.getElementById("payment").value;
+ if(!name||!email||!phone||!payment){alert("Preencha todos os campos obrigatórios.");return;}
+ let lines="",total=0;
+ cart.forEach(x=>{const p=products.find(y=>y.id===x.id);if(!p)return;const subtotal=p.price===null?null:p.price*x.quantity;if(subtotal!==null)total+=subtotal;lines+="\n- "+p.name+" | Quantidade: "+x.quantity+" | "+(subtotal===null?"Preço sob consulta":money(subtotal));});
+ const orderId="FDS-"+Date.now().toString().slice(-8);
+ const message="NOVA ENCOMENDA - FIFITINE DIGITAL STORE\nReferência: "+orderId+"\nNome: "+name+"\nE-mail: "+email+"\nTelefone: "+phone+"\nProdutos:"+lines+"\nTotal conhecido: "+money(total)+"\nPagamento: "+payment+"\nContactos de pagamento apresentados: 878899775 / 847491241\nNúmero usado no pagamento: "+(document.getElementById("paymentPhone").value.trim()||"Não indicado")+"\nReferência da transacção: "+(document.getElementById("transaction").value.trim()||"A confirmar")+"\nEntrega: "+delivery+"\nObservações: "+(document.getElementById("notes").value.trim()||"Nenhuma");
+ const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
+ const win=window.open(url,"_blank");
+ if(!win){alert("O navegador bloqueou a abertura do WhatsApp. Permita janelas pop-up e tente novamente.");return;}
+ alert("A sua requisição foi preparada no WhatsApp. Confirme o envio na conversa que abriu.");
+ cart=[];save();closeOrder();this.reset();document.getElementById("paymentDetails").innerHTML="";
+});
+function support(service){const message="Olá, Fifitine Digital Store!\nPretendo solicitar: "+service+"\nGostaria de receber informações sobre o preço e agendamento.";window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");}
+function toggleContact(el){el.classList.toggle("open");}
+function contactKey(e,el){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleContact(el);}}
+document.getElementById("year").textContent=new Date().getFullYear();
+render();updateCart();
+</script>
+</body>
+</html>
